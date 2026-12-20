@@ -1,3 +1,4 @@
+
 name: Build Honey Manager APK
 
 on:
@@ -6,6 +7,9 @@ on:
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
@@ -23,25 +27,22 @@ jobs:
           cache: gradle
 
       - name: Set up Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
-          yes | sdkmanager --licenses || true
-          sdkmanager --install "platform-tools"
+        uses: android-actions/setup-android@v4
 
       - name: Ensure Gradle wrapper is executable
-        run: chmod +x gradlew
+        run: chmod +x ./gradlew
 
       - name: Run unit and Robolectric tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
+        run: ./gradlew --no-daemon :app:testDebugUnitTest --stacktrace
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: ./gradlew --no-daemon :app:assembleDebug --stacktrace
 
       - name: Upload Honey Manager Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: Honey-Manager-Debug-APK
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
           retention-days: 30
           
