@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Honey Manager</string>
+    <string name="developer_credit">Made by Honey</string>
+    <string name="notification_channel_reminders">Financial Reminders</string>
+    <string name="notification_channel_reminders_desc">Loan due dates, installments, interest alerts, and daily/weekly summaries</string>
+    <string name="notification_channel_summaries">Financial Summaries</string>
+    <string name="notification_channel_summaries_desc">Scheduled daily and weekly Honey Manager summaries</string>
+</resources>

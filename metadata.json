@@ -1,0 +1,6 @@
+{
+  "name": "Honey Manager",
+  "description": "Offline-first personal finance manager for PKR with Roman Urdu and English dual-format amounts, liquid-glass dashboard, loans, accounts, reports, PDF/Excel exports, reminders, PIN/biometric lock, and encrypted manual backups. Made by Honey.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
