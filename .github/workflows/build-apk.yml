@@ -23,10 +23,14 @@ jobs:
           cache: gradle
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
+          yes | sdkmanager --licenses || true
+          sdkmanager --install "platform-tools"
 
       - name: Ensure Gradle wrapper is executable
-        run: chmod +x gradlew || true
+        run: chmod +x gradlew
 
       - name: Run unit and Robolectric tests
         run: ./gradlew :app:testDebugUnitTest --stacktrace
@@ -37,6 +41,7 @@ jobs:
       - name: Upload Honey Manager Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: HoneyManager-Debug-APK
+          name: Honey-Manager-Debug-APK
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 30
+          
